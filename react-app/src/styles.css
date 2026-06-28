@@ -14,6 +14,48 @@
   --mobile-breakpoint: 768px;
 }
 
+/* Loading overlay */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 15, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.loading-spinner {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 4px solid rgba(0, 255, 255, 0.25);
+  border-top-color: var(--neon-primary);
+  border-right-color: var(--neon-secondary);
+  animation: loading-spin 0.9s linear infinite;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.25);
+}
+
+.loading-text {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-shadow: 0 0 12px rgba(0, 255, 255, 0.35);
+  letter-spacing: 0.5px;
+}
+
+@keyframes loading-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
 * {
   margin: 0;
   padding: 0;

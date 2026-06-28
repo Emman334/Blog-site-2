@@ -229,7 +229,14 @@ export default function App() {
       />
 
       <main>
-        {loading ? <div style={{ padding: 20 }}>Loading...</div> : page}
+        {loading ? (
+          <div className="loading-overlay" role="status" aria-live="polite" aria-label="Loading">
+            <div className="loading-spinner" aria-hidden="true" />
+            <div className="loading-text">Loading…</div>
+          </div>
+        ) : (
+          page
+        )}
       </main>
 
       <Footer />
